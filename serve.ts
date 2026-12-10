@@ -1,22 +1,19 @@
-// serve.ts — a tiny static server for game/ (Node 22, standard library
-// only), so the entry can be played and screenshotted locally with no build
-// step: `node serve.ts [port]` serves game/ on http://localhost:8080.
-// It sends the MIME types a browser game needs, refuses any path outside
-// game/, and otherwise does nothing clever.
+// serve.ts — a tiny static server for game/ while developing locally.
+// `node serve.ts` serves game/ on http://localhost:8080 (or --port N).
+// Node standard library only; refuses any path outside game/.
+
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('./game', import.meta.url)));
-// Port: `node serve.ts 8090` or `node serve.ts --port 8090`.
 const args = process.argv.slice(2);
-const flagIndex = args.indexOf('--port');
-const rawPort = flagIndex === -1 ? args[0] : args[flagIndex + 1];
-const requested = Number(rawPort ?? 8080);
-const port = Number.isInteger(requested) && requested > 0 && requested < 65536 ? requested : 8080;
+const portIndex = args.indexOf('--port');
+const wanted = portIndex === -1 ? 8080 : Number(args[portIndex + 1]);
+const port = Number.isInteger(wanted) && wanted > 0 && wanted < 65536 ? wanted : 8080;
 
-const MIME: Record<string, string> = {
+const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
@@ -25,11 +22,12 @@ const MIME: Record<string, string> = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
-  let pathname: string;
+  let pathname;
   try {
     pathname = decodeURIComponent(url.pathname);
   } catch {
@@ -42,7 +40,7 @@ createServer((request, response) => {
     response.writeHead(403).end('forbidden');
     return;
   }
-  let size: number;
+  let size;
   try {
     const stats = statSync(file);
     if (!stats.isFile()) throw new Error('not a file');

@@ -3,71 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="When the Mountain Calls — an original ASCII roguelike: nine seeded regions, one @ adventurer, one quest, gear that gates danger, and a pass that changes behind you.">
 <title>When the Mountain Calls — ASCII Roguelike</title>
-<style>
-  :root { color-scheme: dark; }
-  html, body { margin: 0; padding: 0; background: #0b0f14; color: #d7dce2; }
-  body { font-family: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
-  #app { width: 1240px; margin: 0 auto; padding: 10px 12px 16px; }
-  #topbar { font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #ffd75e; padding: 2px 0 8px; }
-  #layout { display: flex; gap: 14px; align-items: flex-start; }
-  #map { margin: 0; font-size: 13px; line-height: 16px; background: #10141b; padding: 8px; border: 1px solid #2a3442; white-space: pre; }
-  #panel { width: 400px; font-size: 13px; line-height: 1.45; }
-  #panel .sec { margin-bottom: 10px; }
-  #panel .dim, .dim { color: #8b98a8; }
-  #panel .log { color: #b9c4d0; }
-  .box { border: 1px solid #5a4632; background: #171310; padding: 8px; margin-bottom: 10px; }
-  .box-fight { border-color: #a33; background: #1c1113; }
-  .box-shift { border-color: #a80; background: #1a170c; }
-  .box-title { font-weight: 700; color: #ffd75e; margin-bottom: 4px; }
-  .box-fight .box-title { color: #ff8a80; }
-  #legend { font-size: 11px; color: #8b98a8; padding-top: 8px; line-height: 1.5; }
-  #outcome { border: 1px solid #2a3442; background: #10141b; padding: 110px 40px; margin-top: 10px; min-height: 560px; box-sizing: border-box; }
-  .outcome-title { font-size: 34px; font-weight: 700; color: #ffd75e; letter-spacing: 2px; margin-bottom: 18px; }
-  .outcome-text { font-size: 19px; line-height: 1.6; margin-bottom: 14px; max-width: 860px; }
-  .outcome-epitaph { font-size: 16px; font-style: italic; color: #ffd75e; margin-bottom: 18px; }
-  .outcome-stats { font-size: 16px; color: #b9c4d0; margin-bottom: 10px; }
-  .outcome-regions { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
-  .credits { color: #8b98a8; font-size: 12px; margin-top: 14px; }
-  #test-status { white-space: pre-wrap; font-size: 12px; color: #9fe870; }
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .t-wall { color: #6b7280; }
-  .t-trail { color: #c9c2b4; }
-  .t-meadow { color: #7fb069; }
-  .t-tree { color: #4e9a51; }
-  .t-water { color: #5aa9e6; }
-  .t-chasm { color: #e07a5f; font-weight: 700; }
-  .t-ice { color: #a8dadc; }
-  .t-dark { color: #9d8df1; }
-  .t-storm { color: #e9ecef; font-weight: 700; }
-  .t-pass { color: #f4d35e; font-weight: 700; }
-  .t-cache { color: #ffea00; font-weight: 700; }
-  .t-sign { color: #f1fa8c; font-weight: 700; }
-  .t-relic { color: #ffd700; font-weight: 700; }
-  .t-altar { color: #ff6b6b; font-weight: 700; }
-  .t-start { color: #90e0a0; font-weight: 700; }
-  .t-rock { color: #c98a4b; }
-  .t-wolf { color: #d8b4fe; font-weight: 700; }
-  .t-sprite { color: #c77dff; font-weight: 700; }
-  .t-beast { color: #ff4d6d; font-weight: 700; }
-  .t-player { color: #ffd75e; font-weight: 700; }
-</style>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <noscript><p style="padding: 20px; font-size: 15px;">When the Mountain Calls needs JavaScript: the pass is drawn and played in your browser, with no network requests.</p></noscript>
-  <div id="topbar">WHEN THE MOUNTAIN CALLS</div>
-  <div id="layout">
+<header>
+  <h1>WHEN THE MOUNTAIN CALLS</h1>
+  <div class="sub">An ASCII roguelike &middot; keyboard turns &middot; one seed, one quest, nine regions</div>
+</header>
+<main>
+  <section class="map-wrap">
     <pre id="map" aria-label="Mountain pass map"></pre>
-    <div id="panel"></div>
-  </div>
-  <div id="legend"># rock &middot; . trail &middot; , meadow &middot; T pine &middot; ~ stream &middot; = chasm (Rope) &middot; * ice (Crampons) &middot; D/: dark (Lantern) &middot; % blizzard (Warm Cloak) &middot; + narrow pass &middot; ! cache &middot; ? sign &middot; &amp; relic &middot; X altar &middot; B beast &middot; w wolf &middot; s sprite &middot; o loose rock &middot; S trailhead &middot; @ you<br>
-  Arrows/WASD move &middot; in a fight: 1 strike, 2 fall back, 3 torch, 4 lure &middot; H herb &middot; R retry seed &middot; N new seed</div>
-  <div id="outcome" hidden></div>
-  <p id="status" role="status" aria-live="polite"></p>
-  <pre id="test-status"></pre>
-</div>
-<script type="module" src="./main.js"></script>
+    <div id="encounter" class="hidden"></div>
+    <div id="end" class="hidden"></div>
+  </section>
+  <aside class="panel">
+    <div id="seed" class="row strong"></div>
+    <div id="region" class="row strong"></div>
+    <div id="quest" class="row strong"></div>
+    <div id="clue" class="row clue"></div>
+    <div id="gear" class="row"></div>
+    <div id="hp" class="row"></div>
+    <div id="turns" class="row"></div>
+    <div id="phase" class="row phase"></div>
+    <h2>Log</h2>
+    <div id="log"></div>
+  </aside>
+</main>
+<footer>
+  Move: arrows / WASD &middot; Choose: 1&ndash;3 &middot; Restart: R &nbsp;|&nbsp; Art: original ASCII &mdash; no external assets.
+</footer>
+<script type="module" src="./src/main.js"></script>
 </body>
 </html>

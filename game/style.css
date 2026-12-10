@@ -1,0 +1,120 @@
+/* When the Mountain Calls — plain system monospace, no web fonts. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0e0f12;
+  color: #d8d5c8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+header { padding: 10px 16px 6px; border-bottom: 1px solid #33322a; }
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #f2c14e;
+}
+header .sub { font-size: 12px; color: #9a978a; margin-top: 2px; }
+main {
+  display: flex;
+  gap: 14px;
+  padding: 12px 16px;
+  align-items: flex-start;
+}
+.map-wrap { flex: 0 0 auto; position: relative; }
+#map {
+  margin: 0;
+  padding: 10px 12px;
+  background: #15161a;
+  border: 1px solid #33322a;
+  font-size: 15px;
+  line-height: 1.12;
+  letter-spacing: 1px;
+  white-space: pre;
+}
+.panel {
+  flex: 1 1 auto;
+  min-width: 300px;
+  max-width: 420px;
+  background: #15161a;
+  border: 1px solid #33322a;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.panel .row { margin-bottom: 6px; }
+.panel .strong { color: #f2c14e; font-weight: bold; }
+.panel .clue { color: #8fd0ff; font-style: italic; }
+.panel .phase { color: #ff9d5c; font-weight: bold; }
+.panel h2 {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9a978a;
+  border-top: 1px solid #33322a;
+  padding-top: 8px;
+}
+#log div { margin-bottom: 3px; color: #c9c6b8; }
+.hidden { display: none; }
+
+/* Map tiles */
+.t-wall { color: #55534a; }
+.t-floor { color: #8a877a; }
+.t-door { color: #c9a86a; font-weight: bold; }
+.t-water { color: #6db3e8; }
+.t-cliff { color: #b0aca0; font-weight: bold; }
+.t-tree { color: #6da85c; }
+.t-rock { color: #9a978a; }
+.t-star { color: #f2c14e; font-weight: bold; }
+.t-gear { color: #ffd75e; font-weight: bold; }
+.t-mark { color: #ff6b5e; font-weight: bold; }
+.t-shrine { color: #c9a0ff; font-weight: bold; }
+.t-beast { color: #ff6b5e; font-weight: bold; }
+.t-rubble { color: #b0703c; font-weight: bold; }
+.t-player { color: #fff3b0; font-weight: bold; background: #4a3d12; }
+
+/* Encounter box */
+#encounter {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #241d12;
+  border: 1px solid #f2c14e;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 640px;
+}
+.enc-title { color: #ff6b5e; font-weight: bold; letter-spacing: 1px; }
+.enc-text { margin: 4px 0 8px; }
+.enc-options div { margin-bottom: 2px; }
+.opt-locked { color: #77746a; }
+.enc-keys { margin-top: 6px; color: #f2c14e; }
+
+/* End screen: an overlay over the map, so the outcome is always in frame. */
+#end {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  padding: 14px 16px;
+  background: #1d2417;
+  border: 2px solid #6da85c;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+  line-height: 1.5;
+  z-index: 5;
+}
+.end-banner {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #f2c14e;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.end-stats { margin-top: 8px; color: #9a978a; }
+.end-credits { margin-top: 8px; color: #8fd0ff; font-style: italic; }
+
+footer {
+  padding: 8px 16px 14px;
+  font-size: 12px;
+  color: #9a978a;
+}
